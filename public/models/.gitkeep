@@ -1,0 +1,3 @@
+# Place your genuine Koenigsegg Agera S GLB model at:
+#   public/models/agera-s.glb
+# Restart the Vite dev server or run a build after adding the file so __HAS_AGERA_MODEL__ updates.

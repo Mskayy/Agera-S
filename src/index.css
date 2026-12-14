@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Michroma", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: #fafafa;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optical typography discipline */
+.font-display-optical {
+  font-family: var(--font-display);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-body-optical {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  letter-spacing: 0em;
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback — 150ms ease-out, compositor-only */
+.tactile-press {
+  transition:
+    transform 150ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover states gated to true fine-pointer hover devices */
+.nav-link-interactive {
+  position: relative;
+  transition:
+    transform 150ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    color 200ms ease;
+}
+
+.nav-link-interactive:active {
+  transform: scale(0.97);
+}
+
+.nav-link-interactive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-interactive:hover {
+    opacity: 0.72;
+  }
+
+  .nav-link-interactive:hover::after {
+    transform: scaleX(1);
+    opacity: 0.65;
+  }
+}
+
+/* Subtle scroll cue hairline animation */
+@keyframes scroll-line-pulse {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+}
+
+.scroll-cue-line {
+  transform-origin: top center;
+  animation: scroll-line-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+/* Specular top-edge liquid glass highlight */
+.navbar-glass-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.45s ease;
+}
+
+[data-theme="light"] .navbar-glass-pill::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 48%
+  );
+}
+
+[data-theme="dark"] .navbar-glass-pill::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 48%
+  );
+}
+
+/* Accessibility: High Contrast */
+@media (prefers-contrast: more) {
+  [data-theme="light"] .navbar-glass-pill {
+    background: #ffffff !important;
+    border: 1.5px solid #0a0a0a !important;
+  }
+
+  [data-theme="dark"] .navbar-glass-pill {
+    background: #050505 !important;
+    border: 1.5px solid #ffffff !important;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
+    animation: none;
+    opacity: 0.65;
+    transform: none;
+  }
+
+  .tactile-press,
+  .nav-link-interactive,
+  .nav-link-interactive::after {
+    transition: opacity 200ms ease, color 200ms ease;
+    transform: none !important;
+  }
+}
